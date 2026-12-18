@@ -1,0 +1,43 @@
+# GreenMove : base PostgreSQL + API Flask + interface Streamlit.
+# Les identifiants de la base sont lus dans le fichier .env (non publié).
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - donnees:/var/lib/postgresql/data          # les données restent après un redémarrage
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      retries: 10
+    # Pas de "ports" : la base n'est joignable que par l'API, dans Docker.
+
+  api:
+    build: ./api
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5000:5000"   # accessible seulement depuis ce poste
+    depends_on:
+      db:
+        condition: service_healthy
+
+  ui:
+    build: ./ui
+    environment:
+      API_URL: http://api:5000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  donnees:
