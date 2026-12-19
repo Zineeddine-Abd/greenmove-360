@@ -6,7 +6,7 @@ Il couvre uniquement le domaine **réservation** : choisir un client, voir les v
 ## Ce que contient le dépôt
 
 ```
-greenmove/
+greenmove-360/
   compose.yaml        lance la base, l'API et l'interface
   init.sql            tables et données de test (fictives)
   .env.example        modèle des variables de connexion
