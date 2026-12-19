@@ -16,7 +16,7 @@ greenmove-360/
   docs/               contrat d'API, résultats et captures de recette
 ```
 
-Trois conteneurs tournent ensemble :
+3 conteneurs tournent ensemble :
 
 | Conteneur | Rôle | Adresse |
 |---|---|---|
@@ -89,7 +89,7 @@ curl -X POST http://localhost:5000/api/reservations -H "Content-Type: applicatio
 - Les dates sont au format `AAAA-MM-JJ`. La date de fin est exclue.
 - La date de fin doit être après la date de début.
 - Le client et le véhicule doivent exister, et le véhicule doit être en service.
-- Deux réservations actives d'un même véhicule ne peuvent pas se chevaucher. La base de données applique cette règle, même pour deux demandes simultanées.
+- 2 réservations actives d'un même véhicule ne peuvent pas se chevaucher. La base de données applique cette règle, même pour 2 demandes simultanées.
 - Une annulation ne supprime rien : la réservation passe au statut `annulee`.
 - L'email d'un client est normalisé (minuscules, sans espaces) et unique.
 

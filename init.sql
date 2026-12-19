@@ -36,8 +36,8 @@ CREATE TABLE reservation (
                    CHECK (statut IN ('active', 'annulee')),
     cree_le        TIMESTAMP NOT NULL DEFAULT now(),
     CONSTRAINT fin_apres_debut CHECK (fin > debut),
-    -- Deux réservations actives du même véhicule ne peuvent pas se chevaucher.
-    -- La base applique cette règle même si deux demandes arrivent en même temps.
+    -- 2 réservations actives du même véhicule ne peuvent pas se chevaucher.
+    -- La base applique cette règle même si 2 demandes arrivent en même temps.
     CONSTRAINT pas_de_chevauchement EXCLUDE USING gist (
         id_vehicule WITH =,
         daterange(debut, fin, '[)') WITH &&
